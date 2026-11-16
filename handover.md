@@ -1,3 +1,89 @@
+# GPA Vault 인수인계 문서 v39 (2026-11-16 세션 — 주간: 전 과목 F 재정지원 블로그 / Academic Renewal GPA 계산기)
+
+이전 v38 문서를 대체함. v38 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
+
+## 11-16 데이터 요약
+- **구글 커버리지(기준일 드디어 11-13으로 갱신)**: 크롤링됨-미색인 88 → **87**, 발견됨-미색인 15 → **23**.
+  - 발견됨 +8 = 신규 6개(autopay, refund 계산기, last-60, PLUS 거절, 겨울학기, 환불 미수령) + **graduate-college·different-credit-hours가 크롤링됨(06-30) → 발견됨(1970)으로 이동**(오래된 크롤 기록 만료로 추정, 조치 불필요).
+  - **how-to-calculate-unweighted-gpa가 색인에서 빠져 크롤링됨-미색인으로**(최종 크롤 09-05). 두 목록 어디에도 없는 sitemap URL = 9개(홈, blog/, study-abroad-financial-aid-guide, good-sat, ap-credit, grade-calculator, minor-value, percentage-to-gpa, student-loan-calculator).
+  - **10-22 이후 첫 재크롤링 2건**: final-exam-grade 블로그 10-29, room-board 11-03(둘 다 아직 미색인). 대응 없음(요청·유효성 검사 금지 유지).
+  - 구글 실적: 일별 노출 0~3 그대로. 실적 zip 2개는 동일 파일.
+- **Bing 페이지**(11-09 → 11-16): retake 5,625/49 → **5,966/50** · deans 3,052 → 3,137/10(0.32%) · **ap-gpa 1,445 → 1,681/19** · pell-lifetime 1,505 → 1,503/25(11-09 보강 효과는 아직 판단 불가) · good-gpa 1,146 → 1,458/4 · unweighted 1,288/18 · nursing 1,161/10 · gpa-to-letter 1,105/5 · graduate 883/1 · sap 731 → **860/29** · pell-intensity 750 → 855/19 · weighted-ap 603/0 · ap-credit 567/6 · salary 550/14 · percentage 434/0 · debt 424/14 · obbba-loan-limit 301/6 · scholarship 291/1 · final-exam-grade 222/0 · how-many-as 200/1. 이번엔 Bing 키워드 파일 없음(페이지 보고서만).
+- **GA4(10-19~11-15)**: 활성 556(싱가포르 200 봇 → 실사용자 약 356), direct 401, bing 97, ddg 19, yahoo 17, ecosia 8, chatgpt·copilot 각 1. 신규 페이지 조회: PLUS 거절 3, autopay 3, refund 계산기 2, last-60 2, 겨울학기 1, 환불 미수령 1.
+
+## 11-16 키워드 조사 (재조사 금지 목록에 추가)
+| 키워드군 | SERP 상위 | 판정 |
+|---|---|---|
+| **failed all my classes financial aid / unofficial withdrawal** | .edu FAQ(Colorado Mesa·NWFSC·Clovis·ASU·UGA·UWRF·DU) + bestcolleges(한 과목 낙제 글) | **채택** — 전체 F 전용 해설 공백, 재정지원(수익 높음), 12~2월 시즌 |
+| **academic renewal / fresh start GPA calculator** | .edu 일반 GPA 계산기·정책 페이지, pages.dev 'grade forgiveness' 스팸, stellic 해설 | **채택** — 정책 유형별 비교 도구 없음, retake(최대 Bing 페이지) 클러스터 |
+| how to appeal a final grade | bestcolleges + .edu 절차 페이지 다수 | 보류(수익 낮음, 학교별 절차) |
+| starting college in spring financial aid (midyear) | .edu만(Brandeis·SFSU·BYU·UIS 등) | **다음 후보**(1월 시즌, 신규 입학생 대상) |
+
+## 11-16 세션 작업 (커밋 `cde8442`, Actions success)
+### 신규: `blog/failed-all-classes-financial-aid.html` (클러스터 14 지급·환불 / R2T4)
+- 1차 출처 **FSA Handbook 2026–27 Vol.5 Ch.2 Part 1**: 
+  - 통과 학점 0인 학생을 검토하는 절차는 의무이고, 학기 완료를 문서화하지 못하면 비공식 철회로 간주한다.
+  - 철회일은 중간점(50%)이 기본이고, 학교가 학업 관련 활동의 마지막 날짜를 문서화하면 그 날짜를 쓴다.
+  - 학업 관련 활동의 포함·제외 목록(기숙사, 식권, 단순 로그인, 상담은 제외)이 있다.
+  - 학생 본인 진술(자기 인증)은 불가하다.
+  - 한 번도 출석하지 않았으면 해당 학기 지원금 전액을 반환한다.
+  - I(Incomplete)와 unearned F·W가 섞인 경우의 처리 규정이 있다.
+- **Vol.5 Ch.1**: 학기 종료 후 30일 안에 철회일을 결정하고, 그 뒤 45일 안에 반환하며, 60% 지점을 넘으면 전액 획득.
+- 학교 사례: UWRF(교수 보고 4분류), UGA(F·U·W 검토), ASU(EN 등급, 반환액 청구), Colorado Mesa.
+- 예시: Pell $3,500 + Sub $1,700, 청구액 $4,800, 50% → 학교 반환 $2,400(대출 전액 + Pell $700), 학생 몫 $200은 50% 보호로 $0, **학교 계정에 약 $2,400 청구**. 마지막 활동이 64%로 문서화되면 반환 없음.
+- 연결: 봄학기 지원금이 가을 미납금에 먼저 쓰여 환불이 줄어드는 내용을 환불 미수령 블로그로 연결.
+- FAQ 6, Sources 6.
+- 블로그 카드(Student Loans 맨 앞), sitemap, llms 추가.
+- Related 1줄 예외(lastmod 미변경): r2t4 계산기, does-withdrawing, how-to-appeal-sap.
+### 신규: `tools/academic-renewal-gpa-calculator.html` (GPA 클러스터)
+- 입력: 갱신 대상 학기의 등급별 학점(A~F 12칸), 복학 후 학점·GPA, 학교 정책 유형.
+- 출력: 4유형 비교표를 보여 준다.
+  - 전면 리셋 + 통과 학점 유지 (Louisville)
+  - 전면 리셋 + C− 이상만 학점 유지 (USG)
+  - C− 이하 제외 (Ohio)
+  - D/F 제외 (Shasta·Cañada)
+  - 원 GPA(= SAP·LSAC·AMCAS가 계속 쓰는 값)와 유지되는 옛 학점도 함께 보여 준다.
+- 안내 문구:
+  - 전면 리셋이 오히려 불리한 경우를 경고한다.
+  - 가장 유리한 유형을 표시한다.
+  - Shasta 선행요건(12학점 2.5 / 24학점 2.0)을 확인한다.
+  - D/F가 30·36학점 상한을 넘으면 경고한다.
+  - USG 정책에서는 D 학점도 상실된다고 안내한다.
+- 1차 출처:
+  - USG 핸드북 C750: 3~5년 공백, 시스템 내 1회, SAP 우선
+  - Louisville
+  - Ohio: 원 GPA로 지원금 계산
+  - Shasta: 30 units, 복원 불가, 학위에 사용 불가
+  - Cañada: 36 units
+  - MGA: SAP GPA에 모든 시도 포함
+  - LSAC, Accepted(AMCAS)
+- 예시: 옛 42학점 1.86 + 복학 30학점 3.20 → 원 2.42 / 리셋 3.20 / C− 제외 3.02 / D/F 제외 2.95.
+- FAQ 6.
+- 연결:
+  - 헤더 드롭다운(last-60 아래), tools 카드, sitemap **120**, llms.
+  - Related 1줄 예외(lastmod 미변경): retake 블로그, academic-probation 계산기, readmission-petition.
+### 검증
+- 계산기: 기본값, 4유형, 복학 학점 0("No GPA yet"), 음수, 빈 입력, 강한 1학년 + F 학기(리셋 불리 경고), D/F 상한, USG D 학점 상실 — 모두 정상, 콘솔 에러 0.
+- 375/1280 화면에서 요소 넘침 0, 표 넘침 0, tbody 폭 = 표 폭. 감사: 링크·JSON-LD·FAQ 불일치 0, canonical = sitemap.
+
+## 체크리스트 추가
+97. **모바일 표는 `white-space: nowrap`**(style.css 모바일 블록)이라 셀이 줄바꿈되지 않는다. 지금까지는 `<br>`로 셀을 잘라 맞췄지만, 11-16 신규 2페이지는 페이지 `<style>`에 `@media (max-width:768px){ table.fit th, table.fit td{white-space:normal !important;} }`를 넣고 표에 `class="fit"`을 달아 자동 줄바꿈으로 처리했다. **fit 표에는 `<br>`를 넣지 말 것**(어색하게 끊김). 다른 페이지에 적용할 때도 같은 방식으로 하면 된다.
+
+## ★ 다음 세션이 확인/처리할 것
+1. 보강 효과 측정: pell-lifetime 기준선 1,505/25, percentage-to-gpa 428/0(11-09 보강, 11-23 이후 판단).
+2. 신규 2페이지 Bing 노출(`failed all classes financial aid`, `academic renewal gpa`). 전 과목 F 블로그는 **12월 말~2월이 성수기**(가을 성적 → 비공식 철회 판정) — 비수기 판정 금지.
+3. 다음 신규 후보: 봄학기 입학생 재정지원(midyear start, .edu만, 1월 시즌). weighted-ap 603/0·deans 3,137/10은 Bing 키워드 파일이 있을 때 쿼리를 다시 분석한 뒤 판단.
+4. 구글: 재크롤링이 조금씩 시작됨(10-29, 11-03). unweighted 색인 이탈은 관찰만.
+5. v35~38 항목 유지: 자동이체 계산기 2027-01-01 만료 점검. **Media.net 재신청 창(11월 중순~12월 중순)이 열림.**
+
+## 2주 재작업 보류 현황 (11-16 기준)
+- 11-16 해제: parent-plus-denied-loan-calculator, does-financial-aid-cover-winter-session
+- 11-23까지: financial-aid-refund-not-received, pell-lifetime-eligibility-calculator, percentage-to-gpa-converter
+- **11-30까지: failed-all-classes-financial-aid, academic-renewal-gpa-calculator**
+
+---
+
+## [보존] 이전 문서 v38 본문
 # GPA Vault 인수인계 문서 v38 (2026-11-09 세션 — 주간: 환불 미수령 블로그 / Pell·퍼센트 본문 보강)
 
 이전 v37 문서를 대체함. v37 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. **저CTR 대응은 본문 보강만(v29 결론: 제목 처방 무효) — v37 1번의 "제목/설명 반영"은 본문 보강으로 대체해 처리함.**
