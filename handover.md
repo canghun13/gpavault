@@ -1,3 +1,79 @@
+# GPA Vault 인수인계 문서 v40 (2026-11-23 세션 — 주간: 봄학기 시작 재정지원 / FAFSA dependency override)
+
+이전 v39 문서를 대체함. v39 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
+
+## 11-23 데이터 요약
+- **구글 커버리지**: 이번엔 발견됨-미색인 내보내기만 받음. 기준일 11-16, 23개로 11-13 목록과 **완전히 동일**(11-16 신규 2페이지는 아직 발견 전). 크롤링됨-미색인 내보내기 없음. 실적: 일별 노출 0~2. 대응 없음.
+- **Bing 페이지**(11-16 → 11-23):
+  - retake 5,966/50 → **6,124/47**
+  - deans 3,136/10 (변화 없음)
+  - ap-gpa 1,681 → **1,816/21**
+  - good-gpa 1,458 → **1,799/4**(0.22%)
+  - pell-lifetime 1,503/25 → 1,453/**26**(CTR 1.66 → 1.79%)
+  - unweighted 1,369/19 · nursing 1,212/10 · gpa-to-letter 1,121/5 · graduate 945/1 · sap 913/28 · pell-intensity 882/19
+  - weighted-ap 638/0 · salary 610/14 · ap-credit 578/6 · debt 439/14 · percentage 437/0 · ib 436/4
+  - scholarship 331/0 · dual-enrollment 블로그 300/5 · final-exam-grade 267/0
+- **Bing 키워드 보고서**(1,166개, 노출 2,604로 페이지 노출의 일부만 포함):
+  - `calculating final results...` 286은 우리 문자열이 아님(v31 결론).
+  - `dean's list gpa` 129/3(5.7위). `double major vs minor pros and cons` 64/0(6.6위).
+  - weighted-ap 쿼리 `how many gpa points is an b+ in an ap class`·`how much will a c in a ap class affect gpa`는 본문 표·예시에 이미 답이 있음 → **zero-click 분류, 처방 없음**.
+  - double-major 블로그에는 이미 "pros, cons" 비교 섹션이 있음 → 순위 문제, 처방 없음.
+  - percentage-to-gpa 쿼리는 `convert 89/78 gpa to letter grade`·`90 to gpa` 같은 한 줄 답(7.5위) → zero-click 성격, 11-09 보강 후 2주간 0클릭 유지. 추가 처방 보류.
+- **GA4(10-26~11-22)**: 활성 508(싱가포르 127 → 실사용자 약 381, 상승). direct 371, bing 85, yahoo 19, ddg 13. **academic-renewal 계산기 첫 주 5뷰**(신규 중 최고), 환불 계산기 4, PLUS 거절·last-60 각 3, 겨울학기·환불 미수령 각 2, 전 과목 F 1.
+
+## 11-23 키워드 조사 (재조사 금지 목록에 추가)
+| 키워드군 | SERP 상위 | 판정 |
+|---|---|---|
+| **spring start financial aid / which FAFSA for spring 2027** | .edu(UH·MSU·SFSU·Brandeis 등) + 일반 "FAFSA 매년 해야 하나" 글 | **채택** — 봄 입학 전용 정리 공백, 12~1월 시즌 |
+| **FAFSA dependency override / unusual circumstances** | **.edu 신청서 PDF만**(FIU·UB·UNT·STLCC·FSU 등) | **채택** — 재정지원 고의도, FAFSA 시즌(10~3월) |
+| transferring colleges mid-year financial aid | Discover·Fox Business·Chase·Citizens | 기각(금융사 포화) — 봄학기 블로그에 섹션으로 흡수 |
+| student loan interest deduction calculator 2026 | 계산기 다수(ustax.tools·taxbracketcalc·nationaltaxtools 등) + Credit Karma·SmartAsset | 기각(포화) |
+
+## 11-23 세션 작업 (커밋 `0248fea`, Actions success)
+### 신규: `blog/spring-start-financial-aid.html` (클러스터 14 지급·환불)
+- 봄 2027 = **2026–27 FAFSA(2024 세금)**. MSU 출처.
+- 2027–28 FAFSA는 10-01 이전에 이미 열렸고 2025 세금을 쓰며, 연방 마감은 2028-06-30(The College Investor). 2026–27 연방 마감은 2027-06-30.
+- Pell은 학기별로 연간액 ÷ 학기 수: 풀타임 봄 **$3,697.50**, 9학점 약 $2,773, 6학점 약 $1,849(Vol.7, GEN-26-01).
+- Year-Round Pell은 연 150%까지. 여름학기를 어느 award year에 넣을지는 학교가 정함.
+- 대출: 연간 한도 = 학교 academic year 기준.
+  - SAY는 다니지 않은 학기를 포함할 수 있음.
+  - BBAY는 실제로 다닌 첫 학기부터 시작.
+  - summer trailer면 봄에 다 쓰면 여름 대출이 없음(Vol.8 Ch.6 2025–26).
+- 학기 중 편입: 지원금은 따라오지 않음, 이전 학교 봄 지원 취소 필요, 대출은 6학점 이상(UH Spring Aid FAQs).
+- 일정표, FAQ 5, Sources 6.
+- **단정 회피**: "봄에 연간 대출 전액 가능" 여부는 학교 정의에 따라 다름 → "aid office에 확인할 질문 2개"로 서술. RISE 협상 Q&A(감액은 연 단위)는 확정 규정이 아니라 인용하지 않음.
+### 신규: `blog/fafsa-dependency-override.html` (재정지원)
+- 1차 출처 **FSA 2026–27 Application and Verification Guide Ch.5**:
+  - 해당 사유: 유기·단절·학대·수감·인신매매·난민/망명.
+  - 불해당 사유: 부모가 학비 거부, 정보 제공 거부, 세금 부양가족 미신고, 완전 자립 — "단독이든 조합이든 불가".
+  - FAFSA에서 provisional independent SAI를 받고, 학교 검토 전까지 보류.
+  - 인정 증빙 목록: 면담·법원·복지기관·변호사/GAL/CASA·TRIO/GEAR UP·타 학교 판정·별거 증빙.
+  - **등록 후 60일 내 결정**. 같은 학교에서는 이후 연도에도 독립 추정.
+  - unsub-only 대안(제3자 증빙 필요, Pell 없음, dependent 한도).
+  - 노숙 청소년 판정(24세 미만, 진술·면담만으로 가능).
+- UF 2026–27 자동 독립 기준(2003-01-01 이전 출생 등), UCF 서류 예시.
+- 비교표: unsub-only($5,500/$6,500/$7,500, Pell 없음) vs override 승인(Pell 최대 $7,395, $9,500/$10,500/$12,500).
+- special-circumstances(PJ) 블로그와 역할 구분: 누구의 정보를 쓰느냐 vs 숫자 조정. 양방향 링크.
+- FAQ 6.
+### 연결·검증
+- 블로그 카드 2장(Student Loans 맨 앞), sitemap 120 → **122**, llms 2줄.
+- Related 1줄 추가(lastmod 미변경): pell-intensity, how-does-financial-aid-work(2줄), winter-session, special-circumstances.
+- 375/1280 넘침 0, 신규 표 5개 `table.fit` 적용(체크리스트 97). 감사: 링크·JSON-LD·FAQ·canonical 오류 0.
+
+## ★ 다음 세션이 확인/처리할 것
+1. 보강 효과: pell-lifetime 1,453/26(1.79%) — 다음 주에 한 번 더 확인. percentage-to-gpa는 zero-click 성격이 강해 추가 보강 보류.
+2. 신규 페이지 Bing 노출 확인: academic-renewal(GA 첫 주 5뷰), failed-all, spring-start, dependency-override. **봄학기·전 과목 F·override는 12~2월이 성수기** — 비수기 판정 금지.
+3. 다음 신규 후보(FAFSA 시즌 재정지원 롱테일): verification 선택 시 대응(V1/V5 등 — 기존 `fafsa-id-verification-2026`과 겹치는지 먼저 확인), 노숙 청소년 판정 단독 글은 override 글과 겹쳐 보류.
+4. 유지: 구글 재크롤링 관찰, 자동이체 계산기 2027-01-01 만료 점검, Media.net 재신청 창(~12월 중순).
+
+## 2주 재작업 보류 현황 (11-23 기준)
+- 11-23 해제: financial-aid-refund-not-received, pell-lifetime-eligibility-calculator, percentage-to-gpa-converter
+- 11-30까지: failed-all-classes-financial-aid, academic-renewal-gpa-calculator
+- **12-07까지: spring-start-financial-aid, fafsa-dependency-override**
+
+---
+
+## [보존] 이전 문서 v39 본문
 # GPA Vault 인수인계 문서 v39 (2026-11-16 세션 — 주간: 전 과목 F 재정지원 블로그 / Academic Renewal GPA 계산기)
 
 이전 v38 문서를 대체함. v38 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
