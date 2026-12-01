@@ -1,3 +1,86 @@
+# GPA Vault 인수인계 문서 v41 (2026-12-01 세션 — 주간: COA 인상 계산기 / Latin Honors GPA 계산기)
+
+이전 v40 문서를 대체함. v40 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
+
+## 환경 메모 (12-01)
+- 컨테이너가 교체되어 scratchpad 도구가 사라짐. `faqsync.py`는 재작성했다(사용법 동일: `python3 faqsync.py <file>`).
+- `gh` 인증이 실패(GH_TOKEN). push는 git으로 정상 동작한다. **배포 확인은 공개 API로 한다**: `curl -s "https://api.github.com/repos/canghun13/gpavault/actions/runs?per_page=3"`.
+- Playwright는 `require('playwright')`로 바로 쓴다.
+
+## 12-01 데이터 요약
+- **구글 커버리지(기준일 11-27)**:
+  - 크롤링됨-미색인 87 → **88**.
+  - **11-15~11-21에 15개 페이지 재크롤링**(retake·SAP 이의신청·누적 GPA·이자율·대출 상환·연방 vs 사설·weighted-ap·의대·장학금·연봉·부채·인턴십·degree ROI 등). 10-22 출처 감사 후 구글이 처음으로 본격 재방문한 것. 아직 미색인.
+  - **percentage-to-gpa가 색인에서 빠져** 크롤링됨-미색인으로 이동(최종 크롤 07-19).
+  - 발견됨-미색인 23개(목록 변동 없음). 11-16·11-23 신규 4페이지는 아직 어느 목록에도 없음.
+  - 색인 추정 8개: 홈, blog/, study-abroad-fin-aid, good-sat, ap-credit, grade-calc, minor-value, student-loan-calc.
+  - 구글 실적: 일별 노출 0~1. **대응 없음**(요청·유효성 검사 금지 유지).
+- **Bing 페이지 11-23 → 12-01: 전반 소폭 하락**(추수감사절 주간·학기말로 추정, 패닉 대응 금지).
+  - retake 6,124/47 → 5,833/43
+  - deans 3,136 → 2,909/8
+  - pell-lifetime 1,453/26 → 1,305/21(1.61%)
+  - 상승: good-gpa 1,910/4, ap-gpa 1,871/21
+  - **홈 7 → 97 노출**(Bing 키워드 `gpa` 85회 6.0위 — 홈이 일반어 `gpa`로 노출되기 시작)
+- **Bing 키워드**: 1,130개, 신규 유의 쿼리 없음. `calculating final results...` 325(우리 문자열 아님).
+- **GA4(11-03~11-30)**:
+  - 활성 510(싱가포르 93 → 실사용자 약 417). bing 85 → 57, direct 412.
+  - 홈 조회 99(이탈 96%, direct 급증 — 봇·디렉토리 유입 추정).
+  - 신규 페이지 조회: academic-renewal 6, 전 과목 F·override·봄학기 각 1.
+
+## 12-01 키워드 조사 (재조사 금지 목록에 추가)
+| 키워드군 | SERP 상위 | 판정 |
+|---|---|---|
+| **cost of attendance increase / COA adjustment / budget increase** | **.edu만**(UCLA·Berkeley·Montana·SCU·TAMU PDF·BU·Albany 등) | **채택** — 대출 여력 계산 도구 공백, 재정지원 수익성 |
+| **latin honors / what GPA for cum laude** | **.edu 정책 페이지만** + 홈스쿨 블로그 1 | **채택** — deans 클러스터(Bing 노출 최대권) 확장 |
+| selected for FAFSA verification (일반) | Chase·Bankrate·NerdWallet·CollegeBoard·Nasdaq | 기각(포화). V5·고교 졸업 확인 등 세부 롱테일만 후보 |
+
+## 12-01 세션 작업 (커밋 `1f7360e`, Actions success)
+### 신규: `tools/cost-of-attendance-increase-calculator.html` (Tuition & Loans)
+- **입력**: 학생 유형(의존·독립 학부/대학원/전문), 학년, 현재 COA, 총 지원(대출 포함), 그중 Direct Loan, 요청 인상액, Parent PLUS(가능·안 빌림·거절 → 추가 Unsub), Grad PLUS(신규 차입자 불가 / interim exception 가능).
+- **출력**: 인상으로 늘어나는 연방 대출 여지(인상 전·후 비교표), Direct 남은 한도, PLUS, 사설 대출·학교 지원으로 메워야 할 잔액. 인상 없이도 이미 남아 있는 여지가 있으면 먼저 요청하라고 안내.
+- **한도**:
+  - 의존 학부 $5,500 / $6,500 / $7,500
+  - 독립 학부·PLUS 거절 $9,500 / $10,500 / $12,500
+  - 대학원 $20,500, 전문 $50,000
+  - Parent PLUS 연 $20,000
+- **1차 출처**:
+  - **FSA Handbook 2026–27 Vol.3 Ch.2**: COA 허용 항목. 컴퓨터 구매·임대 허용, 차량 구매·결제 플랜 수수료·프로그램 외 시험 준비·미등록 기간은 제외. PJ 조정은 문서화 필수.
+  - UCLA: 컴퓨터 $2,000, 학위당 1회, 대개 대출로 지원.
+  - Berkeley: 컴퓨터 $3,000, 3년에 1회, 육아는 14세 미만, 마지막 학기 이후 처리 불가.
+  - Montana: 컴퓨터 $1,550 기본 반영, COA까지 이미 지원받고 다른 재원이 있을 때만 도움.
+  - FSA Vol.8 Ch.4, FSA 대출 한도 FAQ(2026-05).
+- 검증: 기본값($1,500), Direct 한도 소진($0 + 사설 안내), Parent PLUS, PLUS 거절, 대학원 PLUS 없음·있음, Direct > 총 지원 오류 — 모두 정상.
+### 신규: `tools/latin-honors-gpa-calculator.html` (Academics)
+- **입력**: 현재 누적 GPA, 완료·남은 graded 학점, 컷 프리셋 선택:
+  - TAMU 3.5 / 3.7 / 3.9
+  - Missouri 3.6 / 3.8 / 3.9
+  - **UCSD 2026–27: 3.888 / 3.959 / 3.991**(상위 14% / 6% / 2%)
+  - **UConn CLAS 2026-05: 3.794 / 3.892 / 3.976**
+  - 직접 입력
+- **출력**: 등급별로 남은 학점에서 필요한 GPA(올림 2자리), 불가 여부, 전부 A일 때 최고 GPA, 도달 가능한 최고 등급. 남은 학점이 0이면 3자리 절사로 판정(UCSD는 반올림 없음).
+- 기관별 거주 학점 요건 표: TAMU 60, MU 30, UCSD 72 quarter units, UConn 54. UConn은 단과대별 컷 차이가 큼(Ratcliffe Hicks cum 3.472).
+- deans-vs-latin 블로그와 역할 구분: 비교 설명 vs 계산. 양쪽에 링크.
+- 예시: 3.62 / 75학점 / 45학점 남음 → cum 3.30, magna 3.84, summa 4.37(불가).
+### 연결·검증
+- 헤더 드롭다운: Academics에 Latin Honors, Tuition & Loans에 COA. tools 카드 2, sitemap **124**, llms 2줄.
+- Related 1줄 추가(lastmod 미변경): deans-vs-latin, deans-list-requirement, financial-aid-calculator, obbba-loan-limit.
+- 375/1280 넘침 0, 신규 표·결과표 `table.fit` 적용. 감사: 링크·JSON-LD·FAQ·canonical 오류 0.
+
+## ★ 다음 세션이 확인/처리할 것
+1. **구글 재크롤링 15건이 색인으로 이어지는지 확인**(크롤링됨-미색인 목록에서 빠지는지). 요청은 하지 않음.
+2. Bing 하락이 계절성인지 12월 둘째 주 데이터로 확인. pell-lifetime 1,305/21은 기간이 롤링되며 줄어든 것으로 보임 — CTR(1.6~1.8%)만 추적.
+3. 신규 Bing 노출 확인: COA(`cost of attendance increase`), Latin honors(`gpa for cum laude`), 11월 신규 4개(봄학기·override는 12~1월 성수기).
+4. 다음 후보: FAFSA verification 세부 롱테일(V5·고교 졸업 확인 — 기존 ID 인증 글과 겹침 확인), Latin honors 프리셋 확대(Bing 노출이 붙으면).
+5. 유지: 자동이체 계산기 2027-01-01 만료 점검, **Media.net 재신청 창 ~12월 중순**.
+
+## 2주 재작업 보류 현황 (12-01 기준)
+- 11-30 해제: failed-all-classes-financial-aid, academic-renewal-gpa-calculator
+- 12-07까지: spring-start-financial-aid, fafsa-dependency-override
+- **12-15까지: cost-of-attendance-increase-calculator, latin-honors-gpa-calculator**
+
+---
+
+## [보존] 이전 문서 v40 본문
 # GPA Vault 인수인계 문서 v40 (2026-11-23 세션 — 주간: 봄학기 시작 재정지원 / FAFSA dependency override)
 
 이전 v39 문서를 대체함. v39 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
