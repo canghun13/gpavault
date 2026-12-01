@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cost of Attendance Increase Calculator – Will a COA Adjustment Get You More Aid? | GPA Vault</title>
+  <meta name="description" content="Asking your school to raise your cost of attendance for a computer, child care or medical bills? See how much more you could actually borrow after the increase — Direct Loans, Parent PLUS or Grad PLUS — and when it unlocks nothing.">
+  <link rel="canonical" href="https://gpavault.com/tools/cost-of-attendance-increase-calculator.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKGCVQQT7Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GKGCVQQT7Z');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cost of Attendance Increase Calculator",
+  "description": "Estimates how much additional federal borrowing a cost of attendance (COA) adjustment unlocks, using the student's COA, existing aid, Direct Loans already offered, the 2026–27 annual loan limits and Parent PLUS or Grad PLUS availability.",
+  "url": "https://gpavault.com/tools/cost-of-attendance-increase-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "provider": {"@type": "Organization", "name": "GPA Vault", "url": "https://gpavault.com"}
+}
+</script>
+<style>
+  @media (max-width:768px){ table.fit th, table.fit td{white-space:normal !important;} }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I ask my school to increase my cost of attendance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Aid administrators can raise a student's COA case by case for documented costs in the federal categories, such as a computer, child care, disability-related expenses or uninsured medical bills. Most schools have a request form and want receipts, contracts or itemized bills."}}, {"@type": "Question", "name": "Does a cost of attendance increase give me more grant money?", "acceptedAnswer": {"@type": "Answer", "text": "Rarely. It raises the cap on your aid, and schools usually fill the new room with loans. Grants like Pell are set by your SAI and enrollment, not by the extra costs you document."}}, {"@type": "Question", "name": "Can I add a laptop to my cost of attendance?", "acceptedAnswer": {"@type": "Answer", "text": "Usually once. Federal rules allow a reasonable allowance for buying or renting a personal computer. UCLA considers up to $2,000 once per degree and Berkeley up to $3,000 once every three years, both with a receipt."}}, {"@type": "Question", "name": "What if I've already borrowed my full Direct Loan limit?", "acceptedAnswer": {"@type": "Answer", "text": "Then a COA increase can only be filled by Parent PLUS, Grad PLUS if you still qualify, a private loan or a school grant. If none of those is available to you, the increase doesn't change what you receive."}}, {"@type": "Question", "name": "Can child care be added to my cost of attendance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Dependent care is a federal COA category, based on the number and ages of your dependents and the reasonable cost of care where you live. Schools usually ask for a provider contract or letter plus proof of recent payments."}}, {"@type": "Question", "name": "Can I add a car to my cost of attendance?", "acceptedAnswer": {"@type": "Answer", "text": "Not the purchase. Federal rules say the transportation allowance can't include buying a vehicle, though commuting costs can be part of your transportation budget."}}]}
+</script>
+</head>
+<body>
+<div id="header-placeholder"></div>
+<noscript><nav style="padding:0.75rem 1rem;font-size:0.75rem;line-height:1.8;background:#f8fafc;border-bottom:1px solid #e2e8f0;"><a href="../tools/">Tools</a> | <a href="../blog/">Blog</a> | <a href="../glossary.html">Glossary</a> | <a href="../about.html">About</a></nav></noscript>
+<div class="tool-page">
+  <div class="tool-page-header">
+    <div class="section-label">Tuition &amp; Loans</div>
+    <h1>Cost of Attendance Increase Calculator</h1>
+    <p>Your school can raise your cost of attendance (COA) for a computer, child care, medical bills and other documented costs. But a higher COA only raises the ceiling on aid — it doesn't add money by itself. Enter your numbers to see how much more you could actually borrow after an increase, and where it would come from.</p>
+  </div>
+  <div class="calc-card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;">
+      <div class="form-group"><label for="type">You are</label>
+        <select id="type" onchange="calculate()">
+          <option value="dep" selected>Dependent undergraduate</option>
+          <option value="ind">Independent undergraduate</option>
+          <option value="grad">Graduate student</option>
+          <option value="prof">Professional student (law, med, etc.)</option>
+        </select>
+      </div>
+      <div class="form-group" id="yearWrap"><label for="year">Year in school</label>
+        <select id="year" onchange="calculate()">
+          <option value="1">1st year</option>
+          <option value="2" selected>2nd year</option>
+          <option value="3">3rd year or later</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="coa">Current cost of attendance ($/yr)</label><input type="number" id="coa" oninput="calculate()" min="0" step="100" value="28000"></div>
+      <div class="form-group"><label for="aid">All aid offered, incl. loans ($/yr)</label><input type="number" id="aid" oninput="calculate()" min="0" step="100" value="27500"></div>
+      <div class="form-group"><label for="dl">Of that, Direct Loans ($/yr)</label><input type="number" id="dl" oninput="calculate()" min="0" step="100" value="4500"></div>
+      <div class="form-group"><label for="inc">COA increase you'll request ($)</label><input type="number" id="inc" oninput="calculate()" min="0" step="50" value="2000"></div>
+    </div>
+    <div class="form-group" id="plusWrap"><label for="plus">Parent PLUS</label>
+      <select id="plus" onchange="calculate()">
+        <option value="no" selected>My parent won't borrow a Parent PLUS loan</option>
+        <option value="yes">My parent can borrow Parent PLUS</option>
+        <option value="denied">My parent was denied Parent PLUS</option>
+      </select>
+    </div>
+    <div class="form-group" id="plusAmtWrap"><label for="plusNow">Parent PLUS already in your aid ($/yr)</label><input type="number" id="plusNow" oninput="calculate()" min="0" step="100" value="0"></div>
+    <div class="form-group" id="gradWrap" style="display:none;"><label for="gplus">Grad PLUS</label>
+      <select id="gplus" onchange="calculate()">
+        <option value="no" selected>Not available (new borrower from July 1, 2026)</option>
+        <option value="yes">Available (interim exception for continuing borrowers)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calculate();scrollToResult();">Calculate</button>
+    <div class="result-box show" id="result">
+      <div class="result-num" id="result-main">—</div>
+      <div class="result-label" id="result-label">More federal loan money the increase unlocks</div>
+      <div class="result-detail" id="result-detail"></div>
+    </div>
+  </div>
+  <div class="explainer">
+    <h2>What a COA increase actually does</h2>
+    <p>Your cost of attendance is the school's estimate of a year's costs, and it caps your total aid: grants, scholarships, work-study and loans together can't exceed it. Federal rules let an aid administrator raise a student's COA case by case when the student documents a cost the standard budget doesn't cover. That raises the cap. Whether you get more money depends on whether you have a source left to fill the new room — almost always a loan.</p>
+    <p>Schools say this plainly. UCLA notes that budget increases are funded with loans in most cases. The University of Montana says an adjustment helps only students already funded up to their COA who have another aid source available, such as a PLUS loan, a private loan or a scholarship.</p>
+
+    <h2>Three situations, three outcomes</h2>
+    <table class="fit">
+      <tr><th>Your situation</th><th>What the increase unlocks</th></tr>
+      <tr><td>Your aid is below your COA and you haven't borrowed your full Direct Loan limit</td><td>You may not need an increase at all — ask for the rest of your Direct Loan first.</td></tr>
+      <tr><td>Your aid equals your COA, with Direct Loan limit room left</td><td>More Direct Loan, up to your annual limit.</td></tr>
+      <tr><td>Your Direct Loans are maxed</td><td>Only Parent PLUS, Grad PLUS (if you still qualify), a private loan or a school grant.</td></tr>
+    </table>
+
+    <h2>What can be added — and what can't</h2>
+    <p>Federal rules list the cost categories a COA can include, and a cost that isn't on the list can't be added. The categories are tuition and fees; books, course materials, supplies and equipment (including a reasonable allowance for buying or renting a personal computer); transportation; food and housing and miscellaneous personal expenses for students enrolled at least half-time; dependent care; disability-related expenses; study abroad costs; licensing, certification or a first professional credential; cooperative education employment costs; and federal loan fees.</p>
+    <p>The same rules exclude buying a vehicle, finance charges for an optional payment plan, test prep classes that aren't part of your program, and costs for a period when you aren't enrolled.</p>
+    <table class="fit">
+      <tr><th>School (2026–27)</th><th>Computer</th><th>Child care</th></tr>
+      <tr><td>UCLA</td><td>Up to $2,000, once per degree; receipt in your name</td><td>Contract or provider letter plus two months of payments</td></tr>
+      <tr><td>UC Berkeley</td><td>Up to $3,000, once every three years</td><td>Children under 14; invoice or provider letter plus two months of payments</td></tr>
+      <tr><td>Univ. of Montana</td><td>$1,550 built in; one-time increase for a pricier device with proof of purchase</td><td>Allowed with a separate request form</td></tr>
+    </table>
+    <p>Medical and dental bills are another common request. UCLA and Berkeley both consider out-of-pocket costs your insurance didn't pay, with itemized statements — UCLA won't take estimates and excludes cosmetic procedures and braces. Deadlines matter too: Berkeley can't process requests after your last term of the aid year, and UCLA wants them at least two weeks before your enrollment period ends.</p>
+
+    <h2>2026–27: why the payoff got smaller</h2>
+    <p>New graduate and professional students who borrow from July 1, 2026 can't get Grad PLUS, and their Direct Unsubsidized Loans are capped at $20,500 a year (graduate) or $50,000 (professional). For them, a COA increase above those limits usually unlocks only private loans. Parent PLUS is now capped at $20,000 a year per dependent student, so a large increase for a dependent student can also run into a ceiling it didn't have before. Continuing borrowers covered by the interim exception can still use Grad PLUS up to the COA. See the <a href="obbba-loan-limit-calculator.html" style="color:var(--indigo);">OBBBA loan limit calculator</a> for your exact limits.</p>
+
+    <div class="cta-box" style="background:var(--indigo-faint);border:1px solid var(--indigo-light);border-radius:12px;padding:1.5rem;margin:2rem 0;text-align:center;">
+      <p style="margin-bottom:0.75rem;">Did your family's income drop instead? That's a different appeal — it changes your aid, not your budget.</p>
+      <a href="../blog/fafsa-special-circumstances-appeal.html" style="display:inline-block;background:var(--indigo);color:white;padding:0.625rem 1.5rem;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;">FAFSA Special Circumstances Appeal →</a>
+    </div>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol3/ch2-cost-attendance-budget" style="color:var(--indigo);" rel="noopener">FSA Handbook 2026–27, Vol. 3 Ch. 2: Cost of Attendance (Budget)</a> — allowable COA categories, personal computer allowance, professional judgment adjustments with documentation, excluded costs.</li>
+      <li><a href="https://financialaid.ucla.edu/budget-increase-request" style="color:var(--indigo);" rel="noopener">UCLA Financial Aid, Budget Increase Request</a> — $2,000 computer maximum once per degree, child care and medical documentation, funded with loans in most cases, deadlines.</li>
+      <li><a href="https://financialaid.berkeley.edu/cost-attendance-adjustment" style="color:var(--indigo);" rel="noopener">UC Berkeley Financial Aid, Cost of Attendance Adjustment</a> — $3,000 computer maximum once every three years, child care for children under 14, medical documentation, no processing after the last term.</li>
+      <li><a href="https://www.umt.edu/student-financial-services/financial-aid/reassess-my-situation/cost-of-attendance-adjustments.php" style="color:var(--indigo);" rel="noopener">University of Montana, Cost of Attendance Adjustments</a> — $1,550 computer allowance, one-time increase, helps only students funded to COA with another aid source.</li>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2025-2026/vol8/ch4-annual-and-aggregate-loan-limits" style="color:var(--indigo);" rel="noopener">FSA Handbook, Vol. 8 Ch. 4: Annual and Aggregate Loan Limits</a> — dependent and independent undergraduate annual limits.</li>
+      <li><a href="https://fsapartners.ed.gov/sites/default/files/2026-05/FrequentlyAskedQuestionsLoanLimits.pdf" style="color:var(--indigo);" rel="noopener">Federal Student Aid, Loan limits FAQ (May 2026)</a> — 2026–27 graduate and professional limits, end of Grad PLUS for new borrowers, $20,000 annual Parent PLUS limit.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Can I ask my school to increase my cost of attendance?</strong> Yes. Aid administrators can raise a student's COA case by case for documented costs in the federal categories, such as a computer, child care, disability-related expenses or uninsured medical bills. Most schools have a request form and want receipts, contracts or itemized bills.</p>
+    <p><strong>Does a cost of attendance increase give me more grant money?</strong> Rarely. It raises the cap on your aid, and schools usually fill the new room with loans. Grants like Pell are set by your SAI and enrollment, not by the extra costs you document.</p>
+    <p><strong>Can I add a laptop to my cost of attendance?</strong> Usually once. Federal rules allow a reasonable allowance for buying or renting a personal computer. UCLA considers up to $2,000 once per degree and Berkeley up to $3,000 once every three years, both with a receipt.</p>
+    <p><strong>What if I've already borrowed my full Direct Loan limit?</strong> Then a COA increase can only be filled by Parent PLUS, Grad PLUS if you still qualify, a private loan or a school grant. If none of those is available to you, the increase doesn't change what you receive.</p>
+    <p><strong>Can child care be added to my cost of attendance?</strong> Yes. Dependent care is a federal COA category, based on the number and ages of your dependents and the reasonable cost of care where you live. Schools usually ask for a provider contract or letter plus proof of recent payments.</p>
+    <p><strong>Can I add a car to my cost of attendance?</strong> Not the purchase. Federal rules say the transportation allowance can't include buying a vehicle, though commuting costs can be part of your transportation budget.</p>
+
+    <h2>Related tools and guides</h2>
+    <p>
+      <a href="financial-aid-calculator.html" style="color:var(--indigo);">Financial Aid Calculator</a> — your net cost after your award letter.<br>
+      <a href="obbba-loan-limit-calculator.html" style="color:var(--indigo);">OBBBA Loan Limit Calculator</a> — 2026–27 graduate, professional and aggregate limits.<br>
+      <a href="parent-plus-denied-loan-calculator.html" style="color:var(--indigo);">Parent PLUS Denied Calculator</a> — the extra unsubsidized loan if your parent is denied.<br>
+      <a href="../blog/fafsa-special-circumstances-appeal.html" style="color:var(--indigo);">FAFSA Special Circumstances Appeal</a> — when your income changed, not your costs.
+    </p>
+  </div>
+</div>
+<div id="footer-placeholder"></div>
+<script src="../assets/js/components.js"></script>
+<script>
+function scrollToResult(){
+  try {
+    var b = document.getElementById('result');
+    if (b && typeof b.scrollIntoView === 'function') { b.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  } catch (e) { /* cosmetic only */ }
+}
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function row(a,b,c){ var s='padding:0.45rem 0.4rem;border-bottom:1px solid var(--border);'; return '<tr><td style="'+s+'">'+a+'</td><td style="'+s+'text-align:right;">'+b+'</td><td style="'+s+'text-align:right;">'+c+'</td></tr>'; }
+function num(id){ var v = document.getElementById(id).value; if (v === '') return 0; var n = parseFloat(v); return (isNaN(n) || n < 0) ? NaN : n; }
+var DEP = {1:5500, 2:6500, 3:7500}, IND = {1:9500, 2:10500, 3:12500};
+function fill(room, dlRoom, plusRoom, gradPlus){
+  var fed = Math.min(room, dlRoom); var left = room - fed;
+  var plus = 0;
+  if (gradPlus) { plus = left; left = 0; }
+  else if (plusRoom > 0) { plus = Math.min(left, plusRoom); left -= plus; }
+  return {fed: fed, plus: plus, rest: left};
+}
+function calculate(){
+  var type = document.getElementById('type').value, year = document.getElementById('year').value, pl = document.getElementById('plus').value;
+  var ug = (type === 'dep' || type === 'ind');
+  document.getElementById('yearWrap').style.display = ug ? '' : 'none';
+  document.getElementById('plusWrap').style.display = type === 'dep' ? '' : 'none';
+  document.getElementById('plusAmtWrap').style.display = (type === 'dep' && pl === 'yes') ? '' : 'none';
+  document.getElementById('gradWrap').style.display = ug ? 'none' : '';
+  var main = document.getElementById('result-main'), detail = document.getElementById('result-detail');
+  var res = document.getElementById('result'); if (res) { res.classList.add('show'); }
+  var p = '<p style="font-size:0.88rem;color:var(--slate-mid);margin-top:0.75rem;">';
+  var coa = num('coa'), aid = num('aid'), dl = num('dl'), inc = num('inc'), plusNow = num('plusNow');
+  if ([coa, aid, dl, inc, plusNow].some(isNaN)) { main.textContent = '—'; detail.innerHTML = p + 'Enter amounts of 0 or more.</p>'; return; }
+  if (dl > aid) { main.textContent = '—'; detail.innerHTML = p + 'Your Direct Loans are part of your total aid, so they can’t be larger than it.</p>'; return; }
+  var limit, limName;
+  if (type === 'dep') { limit = (pl === 'denied') ? IND[year] : DEP[year]; limName = (pl === 'denied') ? 'dependent limit plus the extra unsubsidized amount' : 'dependent annual limit'; }
+  else if (type === 'ind') { limit = IND[year]; limName = 'independent annual limit'; }
+  else if (type === 'grad') { limit = 20500; limName = 'graduate annual limit'; }
+  else { limit = 50000; limName = 'professional annual limit'; }
+  var dlRoom = Math.max(0, limit - dl);
+  var plusRoom = (type === 'dep' && pl === 'yes') ? Math.max(0, 20000 - plusNow) : 0;
+  var gradPlus = (!ug && document.getElementById('gplus').value === 'yes');
+  var before = fill(Math.max(0, coa - aid), dlRoom, plusRoom, gradPlus);
+  var after = fill(Math.max(0, coa + inc - aid), dlRoom, plusRoom, gradPlus);
+  var gain = (after.fed + after.plus) - (before.fed + before.plus);
+  main.textContent = money(gain);
+  var plusName = gradPlus ? 'Grad PLUS' : 'Parent PLUS';
+  var h = '<table class="fit" style="width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:0.75rem;">';
+  h += '<tr><td style="padding:0.45rem 0.4rem;font-weight:600;"></td><td style="padding:0.45rem 0.4rem;font-weight:600;text-align:right;">Now</td><td style="padding:0.45rem 0.4rem;font-weight:600;text-align:right;">After increase</td></tr>';
+  h += row('Cost of attendance', money(coa), money(coa + inc));
+  h += row('Room left under COA', money(Math.max(0, coa - aid)), money(Math.max(0, coa + inc - aid)));
+  h += row('More Direct Loan you could take', money(before.fed), money(after.fed));
+  if (gradPlus || plusRoom > 0) h += row(plusName, money(before.plus), money(after.plus));
+  h += row('Left for private loans or school help', money(before.rest), money(after.rest));
+  h += '</table>';
+  var t = 'Your ' + limName + ' is ' + money(limit) + ', and you have ' + money(dlRoom) + ' of it left. ';
+  if (inc <= 0) t += 'Enter the increase you plan to request. ';
+  else if (before.fed + before.plus > 0 && aid < coa) t += 'You already have ' + money(before.fed + before.plus) + ' of federal loan room under your current COA — ask your aid office for that first. ';
+  if (inc > 0 && gain <= 0) t += 'The increase unlocks no federal money for you: ' + (dlRoom <= 0 ? 'your Direct Loans are already at the limit' : 'your aid already leaves room under your COA') + (after.rest > 0 ? ', so only a private loan or a school grant could fill the ' + money(after.rest) + '. ' : '. ');
+  else if (inc > 0) t += 'The ' + money(inc) + ' increase lets you borrow up to ' + money(gain) + ' more in federal loans' + (after.rest > 0 ? ', and ' + money(after.rest) + ' would still have to come from a private loan or school help. ' : '. ');
+  if (type === 'dep' && pl === 'denied') t += 'Because your parent was denied PLUS, your Direct Loan limit includes the extra unsubsidized amount. ';
+  if ((type === 'grad' || type === 'prof') && !gradPlus) t += 'Without Grad PLUS, anything above your Direct Loan limit can only come from private loans. ';
+  t += 'This is borrowing room, not grant money. Schools decide each request and want documentation.';
+  detail.innerHTML = h + p + t + '</p>';
+}
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', calculate); } else { calculate(); }
+</script>
+</body>
+</html>
