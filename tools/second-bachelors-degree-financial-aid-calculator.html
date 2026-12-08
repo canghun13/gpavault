@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second Bachelor's Degree Financial Aid Calculator – Loans Left, No Pell | GPA Vault</title>
+  <meta name="description" content="Going back for a second bachelor's degree? See how much federal loan money you have left under the $31,000 or $57,500 undergraduate aggregate limit, year by year, why Pell is off the table, and the two exceptions.">
+  <link rel="canonical" href="https://gpavault.com/tools/second-bachelors-degree-financial-aid-calculator.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKGCVQQT7Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GKGCVQQT7Z');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Second Bachelor's Degree Financial Aid Calculator",
+  "description": "Estimates the federal Direct Loans a student can still borrow for a second bachelor's degree, year by year, from outstanding undergraduate loan principal, dependency status, starting grade level and years remaining, under the $31,000 and $57,500 undergraduate aggregate limits and the $23,000 subsidized limit.",
+  "url": "https://gpavault.com/tools/second-bachelors-degree-financial-aid-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "provider": {"@type": "Organization", "name": "GPA Vault", "url": "https://gpavault.com"}
+}
+</script>
+<style>
+  @media (max-width:768px){ table.fit th, table.fit td{white-space:normal !important;} .result-detail table.fit td{padding:0.4rem 0.3rem !important;} }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I get financial aid for a second bachelor's degree?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but mostly loans. You can't receive a Pell Grant once you've earned a bachelor's degree, but you can still borrow Direct Loans as an undergraduate until you reach the aggregate limit of $31,000 (dependent) or $57,500 (independent)."}}, {"@type": "Question", "name": "Do my first-degree loans count against the limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The aggregate limit counts the outstanding principal of all your undergraduate Direct and Stafford loans, so what you still owe from your first degree reduces what you can borrow for the second. Paying loans down restores room."}}, {"@type": "Question", "name": "Can I get a Pell Grant for a second bachelor's degree?", "acceptedAnswer": {"@type": "Answer", "text": "No. The only exceptions are an eligible postbaccalaureate teacher certification or licensure program and, from 2026–27, an eligible short-term workforce program."}}, {"@type": "Question", "name": "How much can I borrow per year for a second bachelor's?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the grade level your new school assigns, based on how much earlier work it counts. At the 3rd-year level the annual limit is $7,500 for dependent students and $12,500 for independent students, as long as you haven't reached the aggregate limit."}}, {"@type": "Question", "name": "Am I independent if I already have a bachelor's degree?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. For undergraduate aid, a bachelor's degree alone doesn't make you independent. You're usually independent if you're 24 or older, married, a veteran, or support a child, among other criteria."}}]}
+</script>
+</head>
+<body>
+<div id="header-placeholder"></div>
+<noscript><nav style="padding:0.75rem 1rem;font-size:0.75rem;line-height:1.8;background:#f8fafc;border-bottom:1px solid #e2e8f0;"><a href="../tools/">Tools</a> | <a href="../blog/">Blog</a> | <a href="../glossary.html">Glossary</a> | <a href="../about.html">About</a></nav></noscript>
+<div class="tool-page">
+  <div class="tool-page-header">
+    <div class="section-label">Tuition &amp; Loans</div>
+    <h1>Second Bachelor's Degree Financial Aid Calculator</h1>
+    <p>Once you've earned a bachelor's degree, Pell Grants stop and every federal loan you borrow for a second one comes out of the same undergraduate limit you used the first time. Enter what you still owe from your first degree to see how much federal loan money is left, year by year.</p>
+  </div>
+  <div class="calc-card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;">
+      <div class="form-group"><label for="dep">Dependency status on the FAFSA</label>
+        <select id="dep" onchange="calculate()">
+          <option value="ind" selected>Independent (24+, married, etc.)</option>
+          <option value="dep">Dependent (under 24)</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="grade">Grade level at the new school</label>
+        <select id="grade" onchange="calculate()">
+          <option value="1">1st year</option>
+          <option value="2">2nd year</option>
+          <option value="3" selected>3rd year or above</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="sub">Subsidized loans you still owe ($)</label><input type="number" id="sub" oninput="calculate()" min="0" step="100" value="19000"></div>
+      <div class="form-group"><label for="unsub">Unsubsidized loans you still owe ($)</label><input type="number" id="unsub" oninput="calculate()" min="0" step="100" value="8000"></div>
+      <div class="form-group"><label for="yrs">Years to finish the second degree</label>
+        <select id="yrs" onchange="calculate()">
+          <option value="1">1 year</option>
+          <option value="2" selected>2 years</option>
+          <option value="3">3 years</option>
+          <option value="4">4 years</option>
+        </select>
+      </div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--slate-light);margin:-0.25rem 0 0.75rem;line-height:1.5;">Enter federal Direct (or older Stafford) undergraduate loan principal only — not interest, Parent PLUS or private loans. Your balances are listed at StudentAid.gov.</p>
+    <button class="calc-btn" onclick="calculate();scrollToResult();">Calculate</button>
+    <div class="result-box show" id="result">
+      <div class="result-num" id="result-main">—</div>
+      <div class="result-label">Federal loans you could still borrow for the second degree</div>
+      <div class="result-detail" id="result-detail"></div>
+    </div>
+  </div>
+  <div class="explainer">
+    <h2>What changes the second time around</h2>
+    <ul>
+      <li><strong>No Pell Grant.</strong> Federal rules make a student who has earned a bachelor's degree ineligible for Pell. That's true whether you finished four years ago or forty, and whether or not you used all your Pell eligibility.</li>
+      <li><strong>Loans, but from the same bucket.</strong> You can still get Direct Loans as an undergraduate, but they count against the same aggregate limit as your first degree: $31,000 for dependent students and $57,500 for independent students, with no more than $23,000 subsidized.</li>
+      <li><strong>Your grade level is reset by the new school.</strong> Your annual limit depends on how much of your earlier work the school counts toward the new program, so a student placed at the 3rd-year level can borrow more each year than one placed as a freshman.</li>
+      <li><strong>Some schools require a different degree.</strong> The University of Georgia, for example, says a second bachelor's must be a different degree — a BA holder can get loans for a BBA, not for another BA in a new major — and Kent State says a different major within the same degree isn't eligible. Ask before you enroll.</li>
+    </ul>
+
+    <h2>Why dependent students hit the wall</h2>
+    <p>Being under 24 usually makes you a dependent student on the FAFSA even after you have a bachelor's degree, and dependent students have the smaller $31,000 aggregate limit. A student who borrowed the dependent maximum for four years — $27,000 — has only $4,000 of federal loan room left for an entire second degree. Switch the calculator to "Dependent" with the starting numbers to see it. Independent students have $57,500 total, so the same $27,000 leaves $30,500.</p>
+    <p>Only your outstanding principal counts. If you've paid your first-degree loans down, that room comes back — federal guidance says borrowers who repay in full or in part may borrow again.</p>
+
+    <h2>Annual and aggregate limits used</h2>
+    <table class="fit">
+      <tr><th>Grade level</th><th>Dependent (max subsidized)</th><th>Independent (max subsidized)</th></tr>
+      <tr><td>1st year</td><td>$5,500 ($3,500)</td><td>$9,500 ($3,500)</td></tr>
+      <tr><td>2nd year</td><td>$6,500 ($4,500)</td><td>$10,500 ($4,500)</td></tr>
+      <tr><td>3rd year and above</td><td>$7,500 ($5,500)</td><td>$12,500 ($5,500)</td></tr>
+      <tr><td>Aggregate</td><td>$31,000 ($23,000)</td><td>$57,500 ($23,000)</td></tr>
+    </table>
+    <p>Subsidized loans also require financial need, so the subsidized column is a ceiling, not a promise; the unsubsidized loan makes up the rest of the annual limit. From 2026–27, schools also reduce annual limits for students enrolled less than full-time. The calculator assumes full-time enrollment each year.</p>
+
+    <h2>The two Pell exceptions</h2>
+    <p>A bachelor's degree holder can still get Pell in two narrow cases. The first is an eligible postbaccalaureate teacher certification or licensure program: generally one that leads to an initial state teaching credential rather than a graduate degree, at a school that doesn't also offer a bachelor's in education, with at least half-time enrollment. The second, new for 2026–27, is an eligible short-term workforce program — see the <a href="workforce-pell-calculator.html" style="color:var(--indigo);">Workforce Pell calculator</a>.</p>
+
+    <h2>Second bachelor's or a master's?</h2>
+    <p>The money works differently on the graduate side. Under the 2026–27 rules, a master's program has its own $20,500 annual and $100,000 program limit that doesn't include your undergraduate loans — while a second bachelor's draws down the undergraduate limit you may have nearly used up. Both count toward the $257,500 lifetime limit on federal student loans. If a master's would get you to the same career, it can leave you more federal borrowing room. Compare limits in the <a href="obbba-loan-limit-calculator.html" style="color:var(--indigo);">OBBBA loan limit calculator</a>.</p>
+
+    <div class="cta-box" style="background:var(--indigo-faint);border:1px solid var(--indigo-light);border-radius:12px;padding:1.5rem;margin:2rem 0;text-align:center;">
+      <p style="margin-bottom:0.75rem;">Credits from your first degree may shorten the second. See how much transfer evaluation can cost or save you.</p>
+      <a href="transfer-credit-loss-calculator.html" style="display:inline-block;background:var(--indigo);color:white;padding:0.625rem 1.5rem;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;">Transfer Credit Loss Calculator →</a>
+    </div>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol7/ch1-student-eligibility-pell-grants" style="color:var(--indigo);" rel="noopener">FSA Handbook 2026–27, Vol. 7 Ch. 1: Student Eligibility for Pell Grants</a> — no Pell after a bachelor's degree, except eligible postbaccalaureate teacher certification and workforce programs.</li>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2025-2026/vol8/ch4-annual-and-aggregate-loan-limits" style="color:var(--indigo);" rel="noopener">FSA Handbook, Vol. 8 Ch. 4: Annual and Aggregate Loan Limits</a> — annual limits by grade level, grade level based on work the school counts, $31,000 and $57,500 aggregates with $23,000 subsidized, outstanding principal counts, repaid loans restore eligibility.</li>
+      <li><a href="https://osfa.uga.edu/resources/policies/second-degrees-double-majors-dual-degrees" style="color:var(--indigo);" rel="noopener">University of Georgia, Second Degrees</a> — no Pell or FSEOG, Direct Loans for a different second degree within aggregate limits.</li>
+      <li><a href="https://www.kent.edu/fbe-center/post-undergraduate-graduate-non-degree-undeclared-combined-students" style="color:var(--indigo);" rel="noopener">Kent State University, Post-Undergraduate Students</a> — a different major within the same bachelor's degree isn't eligible.</li>
+      <li><a href="https://twu.edu/finaid/news--announcements/federal-loan-updates-for-2026-2027/" style="color:var(--indigo);" rel="noopener">Texas Woman's University, Federal Loan Updates for 2026–2027</a> — graduate $20,500 annual and $100,000 program limit excluding undergraduate loans, $257,500 lifetime limit.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Can I get financial aid for a second bachelor's degree?</strong> Yes, but mostly loans. You can't receive a Pell Grant once you've earned a bachelor's degree, but you can still borrow Direct Loans as an undergraduate until you reach the aggregate limit of $31,000 (dependent) or $57,500 (independent).</p>
+    <p><strong>Do my first-degree loans count against the limit?</strong> Yes. The aggregate limit counts the outstanding principal of all your undergraduate Direct and Stafford loans, so what you still owe from your first degree reduces what you can borrow for the second. Paying loans down restores room.</p>
+    <p><strong>Can I get a Pell Grant for a second bachelor's degree?</strong> No. The only exceptions are an eligible postbaccalaureate teacher certification or licensure program and, from 2026–27, an eligible short-term workforce program.</p>
+    <p><strong>How much can I borrow per year for a second bachelor's?</strong> It depends on the grade level your new school assigns, based on how much earlier work it counts. At the 3rd-year level the annual limit is $7,500 for dependent students and $12,500 for independent students, as long as you haven't reached the aggregate limit.</p>
+    <p><strong>Am I independent if I already have a bachelor's degree?</strong> Not automatically. For undergraduate aid, a bachelor's degree alone doesn't make you independent. You're usually independent if you're 24 or older, married, a veteran, or support a child, among other criteria.</p>
+
+    <h2>Related tools and guides</h2>
+    <p>
+      <a href="obbba-loan-limit-calculator.html" style="color:var(--indigo);">OBBBA Loan Limit Calculator</a> — graduate, professional and lifetime limits.<br>
+      <a href="pell-lifetime-eligibility-calculator.html" style="color:var(--indigo);">Pell Lifetime Eligibility Calculator</a> — if you haven't finished your first bachelor's yet.<br>
+      <a href="workforce-pell-calculator.html" style="color:var(--indigo);">Workforce Pell Calculator</a> — the short-term program exception.<br>
+      <a href="../blog/fafsa-dependency-override.html" style="color:var(--indigo);">FAFSA Dependency Override</a> — the higher independent limit when you can't involve your parents.
+    </p>
+  </div>
+</div>
+<div id="footer-placeholder"></div>
+<script src="../assets/js/components.js"></script>
+<script>
+function scrollToResult(){
+  try {
+    var b = document.getElementById('result');
+    if (b && typeof b.scrollIntoView === 'function') { b.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  } catch (e) { /* cosmetic only */ }
+}
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+var ANNUAL = {dep:{1:5500,2:6500,3:7500}, ind:{1:9500,2:10500,3:12500}}, SUBMAX = {1:3500,2:4500,3:5500}, AGG = {dep:31000, ind:57500}, SUBAGG = 23000;
+function cell(t, right, bold){ return '<td style="padding:0.4rem 0.25rem;border-bottom:1px solid var(--border);' + (right ? 'text-align:right;' : '') + (bold ? 'font-weight:600;' : '') + '">' + t + '</td>'; }
+function calculate(){
+  var dep = document.getElementById('dep').value, g = parseInt(document.getElementById('grade').value, 10), yrs = parseInt(document.getElementById('yrs').value, 10);
+  var main = document.getElementById('result-main'), detail = document.getElementById('result-detail');
+  var res = document.getElementById('result'); if (res) { res.classList.add('show'); }
+  var p = '<p style="font-size:0.88rem;color:var(--slate-mid);margin-top:0.75rem;">';
+  var sv = document.getElementById('sub').value, uv = document.getElementById('unsub').value;
+  var sub = sv === '' ? 0 : parseFloat(sv), uns = uv === '' ? 0 : parseFloat(uv);
+  if (isNaN(sub) || isNaN(uns) || sub < 0 || uns < 0) { main.textContent = '—'; detail.innerHTML = p + 'Enter loan balances of 0 or more.</p>'; return; }
+  var agg = AGG[dep], owed = sub + uns;
+  var room = Math.max(0, agg - owed), subRoom = Math.max(0, Math.min(SUBAGG - sub, room));
+  var h = '<table class="fit" style="width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:0.75rem;"><tr>' + cell('Year', false, true) + cell('Sub.*', true, true) + cell('Unsub.', true, true) + cell('Total', true, true) + '</tr>';
+  var total = 0, short = 0, rs = room, ss = subRoom;
+  for (var y = 1; y <= yrs; y++) {
+    var lvl = Math.min(3, g + y - 1), lim = ANNUAL[dep][lvl];
+    var amt = Math.min(lim, rs), s = Math.min(SUBMAX[lvl], ss, amt), u = amt - s;
+    rs -= amt; ss -= s; total += amt; short += (lim - amt);
+    h += '<tr>' + cell(y + ' <span style="color:var(--slate-light);">(L' + lvl + ')</span>') + cell(money(s), true) + cell(money(u), true) + cell(money(amt), true) + '</tr>';
+  }
+  h += '</table>';
+  main.textContent = money(total);
+  var t = 'You owe ' + money(owed) + ' in undergraduate federal loans, so ' + money(room) + ' of your ' + money(agg) + ' aggregate limit is left';
+  t += (sub >= SUBAGG ? ', none of it subsidized. ' : (subRoom < room ? ' (up to ' + money(subRoom) + ' of it subsidized). ' : '. '));
+  if (sub + uns >= agg) t += 'You’re already at or above this limit, so no more undergraduate Direct Loans are available until you pay the balance down. ';
+  if (short > 0) t += 'The aggregate limit cuts ' + money(short) + ' off what the annual limits would otherwise allow, so plan for that gap with savings, a payment plan or private loans. ';
+  else t += 'You stay under the aggregate limit for the whole degree, with ' + money(rs) + ' left over. ';
+  if (dep === 'dep') t += 'As an independent student your aggregate limit would be $57,500 instead of $31,000. ';
+  t += 'L = the grade level used for that year’s annual limit; *subsidized is the most you could get, since it also requires financial need. Pell Grants: $0 — unless your program is an eligible postbaccalaureate teacher certification or workforce program.';
+  detail.innerHTML = h + p + t + '</p>';
+}
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', calculate); } else { calculate(); }
+</script>
+</body>
+</html>
