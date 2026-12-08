@@ -1,3 +1,82 @@
+# GPA Vault 인수인계 문서 v42 (2026-12-08 세션 — 주간: 두 번째 학사 지원 계산기 / FAFSA Verification V1·V4·V5)
+
+이전 v41 문서를 대체함. v41 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
+
+## 환경 메모 (12-08)
+- 이전 scratchpad 경로는 폐기됨. **작업 파일은 `/home/claude/work/`**에 둔다:
+  - `bin/faqsync.py`
+  - `t_lay.js`(넘침·tbody 폭 검사)
+  - `t_sb.js`
+- 배포 확인은 공개 API(`curl https://api.github.com/repos/canghun13/gpavault/actions/runs?per_page=3`)로 한다.
+- **모바일 결과표 주의**: style.css 모바일 규칙이 표 셀 padding을 `0.45rem 0.65rem !important`로 강제한다. 결과표가 4열 이상이면 넘치므로 페이지 `<style>`에서 `.result-detail table.fit td{padding:0.4rem 0.3rem !important;}`로 줄인다(체크리스트 98).
+
+## 12-08 데이터 요약
+- **구글 커버리지(기준일 12-04)**:
+  - 크롤링됨-미색인 88 → **92**. 새로 들어온 4개는 blog/, study-abroad-financial-aid-guide, grade-calculator, minor-value-calculator로, 모두 최종 크롤이 7월 말이고 **색인에서 이탈**함.
+  - 색인 추정: 홈, good-sat, ap-credit, student-loan-calc, 1098-T 정도.
+  - 발견됨-미색인 23개(변동 없음). 11·12월 신규 6페이지는 아직 어느 목록에도 없음.
+  - 구글 실적: 일별 노출 0~1.
+  - 오래된 색인이 차례로 빠지는 흐름(사이트 단위 품질 강등의 연장)으로 판단. **요청·유효성 검사 금지 유지, 대응 없음.**
+- **Bing 페이지**(3개월 누적, 12-01 → 12-08):
+  - 노출 27,250 → 27,607, 클릭 297 → 302 — **11-23 이후 성장 정체**.
+  - retake 5,698/42 · deans 2,769/7 · good-gpa 1,910 → **2,229**/5 · ap-gpa 1,885/20 · pell-lifetime 1,235/23(1.86%) · sap 919 → **980/31**
+  - **홈 97 → 333 노출**(`gpa` 280회 5.1위, 0클릭).
+  - spring-start 7 노출(4.1위), dependency-override 3 노출(7.7위)로 Bing 노출 시작.
+- **Bing 키워드**: 1,120개. "dean lister vs latin honors" 계열 롱테일이 다수(필리핀식 표현) → deans-vs-latin(147/9, 6.1%)과 Latin Honors 계산기가 받는 구조.
+- **GA4(11-10~12-07)**: 활성 495(싱가포르 111). **bing 유입 4주 연속 감소(97 → 85 → 57 → 45)** — 학기말·연휴 계절성으로 추정. 1월 반등 여부 확인 필요. 홈 조회 130(이탈 96%, direct 봇 추정). COA 2, Latin 2, academic-renewal 6.
+
+## 12-08 키워드 조사 (재조사 금지 목록에 추가)
+| 키워드군 | SERP 상위 | 판정 |
+|---|---|---|
+| **second bachelor's degree financial aid** | .edu 다수(UGA·Kent·WIU·Montana) + SoFi·UoPeople(일반 해설) | **채택(계산기 각도)** — 잔여 누적 한도 연도별 계산 도구 없음. 의존 학생은 $31k 벽($4k 남음)이라는 고유 메시지 |
+| **FAFSA verification V1/V4/V5 (tracking group)** | FSA 핸드북·GEN-25-10 + .edu 워크시트만 | **채택** — "selected for verification" 일반어(Chase·NerdWallet 포화)를 피한 그룹명 롱테일 |
+
+## 12-08 세션 작업 (커밋 `399bd73`, Actions success)
+### 신규: `tools/second-bachelors-degree-financial-aid-calculator.html` (Tuition & Loans)
+- **입력**: 의존·독립, 새 학교가 정한 학년 수준, 남은 보조·비보조 원금, 남은 연수(1~4).
+- **출력**: 연도별 보조(최대)·비보조·합계, 누적 한도 잔여와 부족분, Pell $0(예외 2종 안내).
+- 기본값: 독립, 보조 19,000 + 비보조 8,000 → $25,000(2년 L3). **의존으로 바꾸면 $4,000뿐** — 핵심 메시지.
+- **1차 출처**:
+  - FSA Vol.7 Ch.1(2026–27): 학사 취득 후 Pell 불가, 교사 자격·Workforce 예외.
+  - FSA Vol.8 Ch.4: 학년 수준은 학교가 인정한 학점 기준, $31k/$57.5k·보조 $23k, 미상환 원금 기준, 상환하면 한도 회복.
+  - UGA(다른 학위여야 함), Kent(같은 학위 다른 전공은 불가), TWU(대학원 $100k 한도는 학부 대출 제외, 평생 $257.5k).
+- FAQ 5.
+- 검증: 기본, 의존, 신규 4년, 한도 근접, 초과, 음수 — 모두 정상. 375px 결과표 padding 조정(위 환경 메모).
+### 신규: `blog/fafsa-verification-v1-v4-v5.html` (Tuition & Loans)
+- **AVG Ch.4 2026–27**:
+  - V1: 납세자 9개 항목(AGI~가족 수), 비납세자는 근로소득·가족 수.
+  - V4: 신원만. V5: V1 + 신원, 완료 전 지급 불가.
+  - V1은 비보조·PLUS를 개별 판단으로 선지급 가능.
+  - FA-DDX로 받은 데이터는 검증된 것으로 간주(수정 신고·해외 면세소득·롤오버는 예외).
+  - 신원: 유효한 정부 사진 신분증(학생증·군 ID 불가). 방법은 대면, 화상, 대면 공증, NIST IAL2 업체 — 온라인 공증 불가.
+  - Pell 마감: 마지막 등록일 후 120일과 9월 고정일 중 이른 날. 미완료 시 불이익, V1·V4 → V5 이동.
+- **GEN-25-10**: Statement of Educational Purpose 폐지, 수감자 V1 면제.
+- 고교 졸업 확인은 단정하지 않고 "학교 양식이 추가로 요구할 수 있음"으로만 서술.
+- 기존 `fafsa-id-verification-2026`(계정 신원 확인)과 역할 구분, 양방향 링크.
+- FAQ 6.
+### 연결·검증
+- 헤더: Tuition & Loans에 두 번째 학사 계산기. tools 카드, 블로그 카드, sitemap **126**, llms 2줄.
+- Related 1줄 추가(lastmod 미변경): fafsa-id-verification, refund-not-received, workforce-pell, pell-lifetime.
+- 375/1280 넘침 0, 링크·JSON-LD·FAQ·canonical 오류 0.
+
+## 체크리스트 추가
+98. 4열 이상 결과표는 모바일 강제 padding(0.65rem) 때문에 241px 결과 박스를 넘친다. `.result-detail table.fit td{padding:0.4rem 0.3rem !important;}`를 쓰고, 열 머리는 짧게(Sub.*, Unsub.) 쓴다. `t_lay.js`로 `ovf`가 0인지 확인한다.
+
+## ★ 다음 세션이 확인/처리할 것
+1. **Bing 유입 감소가 계절성인지 1월 첫 데이터로 판정**(GA bing 45 기준). 회복되지 않으면 원인을 분석하되 패닉 수정은 금지.
+2. 홈이 `gpa` 280회 노출·0클릭(5.1위). 1월에도 지속되면 홈 상단에 즉시 계산되는 GPA 계산 위젯 같은 본문 보강을 검토(제목 변경 아님). 지금은 관찰만.
+3. 신규 페이지 Bing 노출 확인: 두 번째 학사(`financial aid second bachelor's`), verification(`v5 verification`), COA, Latin. **override·봄학기·verification은 1월이 성수기.**
+4. 구글: 색인 이탈이 계속되는지 관찰만.
+5. 유지: 자동이체 계산기 2027-01-01 만료 점검(**3주 남음**), Media.net 재신청 창 마감 임박(~12월 중순).
+
+## 2주 재작업 보류 현황 (12-08 기준)
+- 12-07 해제: spring-start-financial-aid, fafsa-dependency-override
+- 12-15까지: cost-of-attendance-increase-calculator, latin-honors-gpa-calculator
+- **12-22까지: second-bachelors-degree-financial-aid-calculator, fafsa-verification-v1-v4-v5**
+
+---
+
+## [보존] 이전 문서 v41 본문
 # GPA Vault 인수인계 문서 v41 (2026-12-01 세션 — 주간: COA 인상 계산기 / Latin Honors GPA 계산기)
 
 이전 v40 문서를 대체함. v40 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
