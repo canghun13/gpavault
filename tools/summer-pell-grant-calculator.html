@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Pell Grant Calculator – Year-Round Pell (150%) for Summer 2027 | GPA Vault</title>
+  <meta name="description" content="How much Pell will you get this summer? Enter your fall, spring and summer credits to see your summer Pell under Year-Round Pell — what's left of your 100%, when you need 6 credits for the extra 50%, and the lifetime limit.">
+  <link rel="canonical" href="https://gpavault.com/tools/summer-pell-grant-calculator.html">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GKGCVQQT7Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GKGCVQQT7Z');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Summer Pell Grant Calculator",
+  "description": "Estimates a student's summer Pell Grant under Year-Round Pell from the full-time Scheduled Award and fall, spring and summer credits at a semester school: remaining eligibility within 100%, the additional payment up to 150% for at-least-half-time summer enrollment, and the lifetime eligibility cap.",
+  "url": "https://gpavault.com/tools/summer-pell-grant-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "provider": {"@type": "Organization", "name": "GPA Vault", "url": "https://gpavault.com"}
+}
+</script>
+<style>
+  @media (max-width:768px){ table.fit th, table.fit td{white-space:normal !important;} .result-detail table.fit td{padding:0.4rem 0.3rem !important;} }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I get a Pell Grant for summer classes?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. Year-Round Pell lets you receive up to 150% of your yearly Pell award, so summer can be paid even after a full-time fall and spring, as long as you're still Pell-eligible, meeting SAP and have lifetime eligibility left."}}, {"@type": "Question", "name": "How many credits do I need for summer Pell?", "acceptedAnswer": {"@type": "Answer", "text": "If you used your full yearly award in fall and spring, schools generally require at least half-time enrollment, usually 6 credits, for the extra summer payment. If you were part-time earlier in the year, you can usually use the rest of your yearly award in summer with no minimum."}}, {"@type": "Question", "name": "How much Pell will I get for 6 summer credits?", "acceptedAnswer": {"@type": "Answer", "text": "At a semester school, 6 credits is 50% enrollment intensity, so summer pays a quarter of your full-time yearly award. At the 2026–27 maximum of $7,395 that's $1,848.75."}}, {"@type": "Question", "name": "Does summer Pell count toward my lifetime limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Summer Pell uses lifetime eligibility like any other term, so a full-time summer uses another 50% of the 600% lifetime cap."}}, {"@type": "Question", "name": "Which FAFSA do I need for summer 2027?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how your school assigns summer. Many attach it to 2026–27, but a school can place it in 2027–28 if that's better for students, and then you need the 2027–28 FAFSA."}}]}
+</script>
+</head>
+<body>
+<div id="header-placeholder"></div>
+<noscript><nav style="padding:0.75rem 1rem;font-size:0.75rem;line-height:1.8;background:#f8fafc;border-bottom:1px solid #e2e8f0;"><a href="../tools/">Tools</a> | <a href="../blog/">Blog</a> | <a href="../glossary.html">Glossary</a> | <a href="../about.html">About</a></nav></noscript>
+<div class="tool-page">
+  <div class="tool-page-header">
+    <div class="section-label">Tuition &amp; Loans</div>
+    <h1>Summer Pell Grant Calculator</h1>
+    <p>Year-Round Pell lets you receive up to 150% of your yearly Pell award, so a summer term can come with Pell even after a full fall and spring. How much depends on what you used in fall and spring and how many summer credits you take. Enter your credits to see your estimated summer Pell.</p>
+  </div>
+  <div class="calc-card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end;">
+      <div class="form-group"><label for="sa">Your full-time yearly Pell ($)</label><input type="number" id="sa" oninput="calculate()" min="0" max="7395" step="1" value="7395"></div>
+      <div class="form-group"><label for="leu">Lifetime Pell already used (%)</label><input type="number" id="leu" oninput="calculate()" min="0" max="600" step="0.001" value="100"></div>
+      <div class="form-group"><label for="fall">Fall credits</label><input type="number" id="fall" oninput="calculate()" min="0" max="30" step="1" value="12"></div>
+      <div class="form-group"><label for="spring">Spring credits</label><input type="number" id="spring" oninput="calculate()" min="0" max="30" step="1" value="12"></div>
+      <div class="form-group"><label for="summer">Summer credits</label><input type="number" id="summer" oninput="calculate()" min="0" max="30" step="1" value="6"></div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--slate-light);margin:-0.25rem 0 0.75rem;line-height:1.5;">Full-time yearly Pell is your Scheduled Award — the amount you'd get at 12 credits both semesters ($7,395 is the 2026–27 maximum). Lifetime used is the percentage before this fall, from StudentAid.gov. Assumes a semester school that pays summer from the same award year as fall and spring.</p>
+    <button class="calc-btn" onclick="calculate();scrollToResult();">Calculate</button>
+    <div class="result-box show" id="result">
+      <div class="result-num" id="result-main">—</div>
+      <div class="result-label">Estimated summer Pell</div>
+      <div class="result-detail" id="result-detail"></div>
+    </div>
+  </div>
+  <div class="explainer">
+    <h2>How summer Pell is figured</h2>
+    <p>At a semester school, each term pays half of your yearly award adjusted for enrollment intensity — your credits divided by 12, so 9 credits is 75% and 6 credits is 50%. Federal Student Aid's own example works the same way: the Scheduled Award times enrollment intensity, divided by the number of terms. Summer then draws on two pools:</p>
+    <ul>
+      <li><strong>What's left of your first 100%.</strong> If you were part-time in fall or spring, you didn't use your whole yearly award, and summer can pay the rest. San José State says there's no minimum credit requirement for using the remainder of your annual Pell in summer.</li>
+      <li><strong>The extra 50% (Year-Round Pell).</strong> Once you've used 100%, summer Pell comes from the additional 50%, up to 150% for the year. School after school — San José State, Hostos, Catawba Valley, Hillsborough — requires at least half-time enrollment, usually 6 credits, for that extra payment.</li>
+    </ul>
+    <p>One summer payment can draw from both pools. Federal Student Aid notes that a student may receive funds from the first 100% and part of the additional 50% in the same payment period.</p>
+
+    <h2>Examples at the 2026–27 maximum ($7,395)</h2>
+    <table class="fit">
+      <tr><th>Fall / spring / summer credits</th><th>Summer Pell</th><th>Why</th></tr>
+      <tr><td>12 / 12 / 6</td><td>$1,848.75</td><td>100% used, so summer comes from the extra 50%; 6 credits qualifies</td></tr>
+      <tr><td>12 / 12 / 3</td><td>$0</td><td>100% used, and 3 credits is below half-time</td></tr>
+      <tr><td>9 / 9 / 3</td><td>$924.38</td><td>Fall and spring used 75%, so summer pays from what's left — no minimum</td></tr>
+      <tr><td>12 / 12 / 12</td><td>$3,697.50</td><td>A full-time summer reaches the 150% cap</td></tr>
+    </table>
+
+    <h2>Three things that can change your number</h2>
+    <ul>
+      <li><strong>Which award year summer belongs to.</strong> Summer straddles July 1, so a school can attach it to the year before or after. Federal rules tell schools to choose whichever is most beneficial to students and to pay only from a year for which you have a processed FAFSA. If your school treats summer 2027 as part of 2027–28, file the 2027–28 FAFSA, and the 2027–28 maximum — due to be announced in early 2027 — will apply instead.</li>
+      <li><strong>Your lifetime limit.</strong> Summer Pell counts toward the 600% lifetime cap like any other term, so it can shorten the Pell you have left later. Check where you stand with the <a href="pell-lifetime-eligibility-calculator.html" style="color:var(--indigo);">Pell lifetime eligibility calculator</a>.</li>
+      <li><strong>Satisfactory Academic Progress.</strong> You still need to meet SAP for summer, and summer courses count in your completion rate.</li>
+    </ul>
+
+    <div class="cta-box" style="background:var(--indigo-faint);border:1px solid var(--indigo-light);border-radius:12px;padding:1.5rem;margin:2rem 0;text-align:center;">
+      <p style="margin-bottom:0.75rem;">See what each credit is worth in Pell for any term.</p>
+      <a href="pell-enrollment-intensity-calculator.html" style="display:inline-block;background:var(--indigo);color:white;padding:0.625rem 1.5rem;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;">Pell Enrollment Intensity Calculator →</a>
+    </div>
+
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol7/ch5-summer-terms-crossover-payment-periods-and-year-round-pell" style="color:var(--indigo);" rel="noopener">FSA Handbook 2026–27, Vol. 7 Ch. 5: Summer Terms, Crossover Payment Periods and Year-Round Pell</a> — up to 150% of the Scheduled Award, term payment calculation, one payment drawing on both pools, crossover assignment most beneficial to students.</li>
+      <li><a href="https://sjsu.edu/faso/types-of-aid/grants/summer-pell-grant.php" style="color:var(--indigo);" rel="noopener">San José State University, Summer Pell Grant</a> — half-time after full-time fall and spring; no minimum when using the rest of the annual award.</li>
+      <li><a href="https://www.hostos.cuny.edu/Administrative-Offices/Office-of-Financial-Aid/Summer-Pell" style="color:var(--indigo);" rel="noopener">Hostos Community College (CUNY), Summer Pell Awards</a> — 6-credit requirement and LEU by enrollment level.</li>
+      <li><a href="https://www.cvcc.edu/Academic-Resources/Financial-Aid/Year-Round-Pell.cfm" style="color:var(--indigo);" rel="noopener">Catawba Valley Community College, Year-Round Pell</a> — at least half-time (6 credit hours) in summer for Year-Round Pell.</li>
+      <li><a href="https://www.hccfl.edu/node/12591" style="color:var(--indigo);" rel="noopener">Hillsborough Community College, Year Round Pell</a> — up to 150%, half-time requirement in most cases.</li>
+      <li><a href="https://financialaid.wvu.edu/summer/aid-types/gift/pell" style="color:var(--indigo);" rel="noopener">West Virginia University, Summer Federal Pell Grant</a> — enrollment intensity by credit hour.</li>
+      <li><a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-01-30/2026-27-federal-pell-grant-maximum-and-minimum-award-amounts" style="color:var(--indigo);" rel="noopener">Federal Student Aid, GEN-26-01: 2026–27 Pell awards</a> — $7,395 maximum.</li>
+      <li><a href="https://studentaid.gov/articles/dont-miss-out-on-pell-grants/" style="color:var(--indigo);" rel="noopener">StudentAid.gov, Don't Miss Out on Federal Pell Grants</a> — 2027–28 maximum to be announced in early 2027.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Can I get a Pell Grant for summer classes?</strong> Usually yes. Year-Round Pell lets you receive up to 150% of your yearly Pell award, so summer can be paid even after a full-time fall and spring, as long as you're still Pell-eligible, meeting SAP and have lifetime eligibility left.</p>
+    <p><strong>How many credits do I need for summer Pell?</strong> If you used your full yearly award in fall and spring, schools generally require at least half-time enrollment, usually 6 credits, for the extra summer payment. If you were part-time earlier in the year, you can usually use the rest of your yearly award in summer with no minimum.</p>
+    <p><strong>How much Pell will I get for 6 summer credits?</strong> At a semester school, 6 credits is 50% enrollment intensity, so summer pays a quarter of your full-time yearly award. At the 2026–27 maximum of $7,395 that's $1,848.75.</p>
+    <p><strong>Does summer Pell count toward my lifetime limit?</strong> Yes. Summer Pell uses lifetime eligibility like any other term, so a full-time summer uses another 50% of the 600% lifetime cap.</p>
+    <p><strong>Which FAFSA do I need for summer 2027?</strong> It depends on how your school assigns summer. Many attach it to 2026–27, but a school can place it in 2027–28 if that's better for students, and then you need the 2027–28 FAFSA.</p>
+
+    <h2>Related tools and guides</h2>
+    <p>
+      <a href="pell-enrollment-intensity-calculator.html" style="color:var(--indigo);">Pell Enrollment Intensity Calculator</a> — Pell by credit for any term.<br>
+      <a href="pell-lifetime-eligibility-calculator.html" style="color:var(--indigo);">Pell Lifetime Eligibility Calculator</a> — how much of the 600% you have left.<br>
+      <a href="../blog/spring-start-financial-aid.html" style="color:var(--indigo);">Starting College in Spring 2027</a> — why a spring starter often has summer Pell room.<br>
+      <a href="sap-calculator.html" style="color:var(--indigo);">SAP Calculator</a> — the progress rules summer aid still depends on.
+    </p>
+  </div>
+</div>
+<div id="footer-placeholder"></div>
+<script src="../assets/js/components.js"></script>
+<script>
+function scrollToResult(){
+  try {
+    var b = document.getElementById('result');
+    if (b && typeof b.scrollIntoView === 'function') { b.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  } catch (e) { /* cosmetic only */ }
+}
+function money(n){ return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function pct(n){ return (Math.round(n * 1000) / 10) + '%'; }
+function cell(t, right, bold){ return '<td style="padding:0.45rem 0.4rem;border-bottom:1px solid var(--border);' + (right ? 'text-align:right;' : '') + (bold ? 'font-weight:600;' : '') + '">' + t + '</td>'; }
+function intensity(c){ return Math.min(Math.max(c, 0), 12) / 12; }
+function r2(x){ return Math.round(x * 100) / 100; }
+function calculate(){
+  var main = document.getElementById('result-main'), detail = document.getElementById('result-detail');
+  var res = document.getElementById('result'); if (res) { res.classList.add('show'); }
+  var p = '<p style="font-size:0.88rem;color:var(--slate-mid);margin-top:0.75rem;">';
+  var ids = ['sa','leu','fall','spring','summer'], v = {}, bad = false;
+  ids.forEach(function(id){ var x = document.getElementById(id).value; var n = x === '' ? 0 : parseFloat(x); if (isNaN(n) || n < 0) bad = true; v[id] = n; });
+  if (bad || v.sa > 7395 || v.leu > 600) { main.textContent = '—'; detail.innerHTML = p + 'Enter amounts of 0 or more. Yearly Pell can’t exceed the $7,395 maximum, and lifetime use can’t exceed 600%.</p>'; return; }
+  if (v.sa <= 0) { main.textContent = '$0.00'; detail.innerHTML = p + 'Enter the full-time yearly Pell from your award letter.</p>'; return; }
+  var fall = r2(v.sa * intensity(v.fall) / 2), spring = r2(v.sa * intensity(v.spring) / 2);
+  var leuLeft = Math.max(0, 600 - v.leu) / 100 * v.sa;
+  fall = Math.min(fall, leuLeft); spring = Math.min(spring, Math.max(0, leuLeft - fall));
+  var used = fall + spring;
+  var full = r2(v.sa * intensity(v.summer) / 2);
+  var fromBase = Math.min(full, Math.max(0, v.sa - used));
+  var half = v.summer >= 6;
+  var extraRoom = Math.max(0, 1.5 * v.sa - Math.max(used, v.sa));
+  var fromExtra = half ? Math.min(full - fromBase, extraRoom) : 0;
+  var summer = fromBase + fromExtra;
+  var lifeLeftAfter = Math.max(0, leuLeft - used);
+  var capped = false;
+  if (summer > lifeLeftAfter) { summer = lifeLeftAfter; capped = true; }
+  summer = r2(summer);
+  main.textContent = money(summer);
+  var h = '<table class="fit" style="width:100%;border-collapse:collapse;font-size:0.85rem;margin-top:0.75rem;"><tr>' + cell('Term', false, true) + cell('Pell', true, true) + cell('Share of yearly award', true, true) + '</tr>';
+  h += '<tr>' + cell('Fall (' + v.fall + ' cr)') + cell(money(fall), true) + cell(pct(fall / v.sa), true) + '</tr>';
+  h += '<tr>' + cell('Spring (' + v.spring + ' cr)') + cell(money(spring), true) + cell(pct(spring / v.sa), true) + '</tr>';
+  h += '<tr>' + cell('Summer (' + v.summer + ' cr)') + cell(money(summer), true) + cell(pct(summer / v.sa), true) + '</tr>';
+  h += '<tr>' + cell('Year total', false, true) + cell(money(r2(used + summer)), true, true) + cell(pct((used + summer) / v.sa), true, true) + '</tr></table>';
+  var t = '';
+  if (capped) t += 'Your lifetime limit caps this payment: you have ' + money(r2(lifeLeftAfter)) + ' of lifetime Pell left after fall and spring. ';
+  else if (v.summer <= 0) t += 'Enter your summer credits to see a summer payment. ';
+  else if (full - fromBase > 0.005 && !half) t += 'You used ' + pct(used / v.sa) + ' of your yearly award in fall and spring. Summer can only pay what’s left of your first 100% (' + money(fromBase) + '); the extra Year-Round Pell payment generally needs at least 6 summer credits. ';
+  else if (fromExtra > 0 && fromBase > 0) t += 'Your summer payment uses the last ' + money(fromBase) + ' of your first 100% plus ' + money(r2(fromExtra)) + ' of Year-Round Pell. ';
+  else if (fromExtra > 0) t += 'You used your full yearly award in fall and spring, so this comes from Year-Round Pell, which generally requires at least half-time (6 credits). ';
+  else if (fromBase > 0) t += 'You hadn’t used your full yearly award, so summer pays from what’s left — no minimum credits needed for that part. ';
+  if (full - summer > 0.005 && half && !capped && v.summer > 0) t += 'The 150% yearly cap limits this payment. ';
+  t += 'This summer uses ' + pct(summer / v.sa * 1) + ' of the 600% lifetime limit. Assumes summer is paid from the same award year as fall and spring; your school may assign it differently.';
+  detail.innerHTML = h + p + t + '</p>';
+}
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', calculate); } else { calculate(); }
+</script>
+</body>
+</html>
