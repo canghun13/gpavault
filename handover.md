@@ -1,3 +1,60 @@
+# GPA Vault 인수인계 문서 v43 (2026-12-15 세션 — 주간: Summer Pell 계산기 / probation 블로그 보강)
+
+이전 v42 문서를 대체함. v42 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29). 작업 경로는 `/home/claude/work/`(v42 환경 메모).
+
+## 12-15 데이터 요약
+- **구글 커버리지(기준일 12-11)**:
+  - 크롤링됨-미색인 92 → **94**: **good-sat·ap-credit도 색인에서 이탈**(최종 크롤 08-01, 07-30). 남은 색인 추정은 홈, student-loan-calc, 1098-T 정도.
+  - 발견됨-미색인 23 → **31**: 11·12월 신규 8페이지가 발견됨.
+  - 구글 실적: 일별 노출 0~2. **대응 없음**(요청·유효성 검사 금지).
+- **Bing 페이지**(3개월 누적): 노출 27,607 → 27,920, 클릭 302 → 298 — **정체 3주째**.
+  - retake 5,500/32(클릭 하락 — 3개월 창에서 9월 고클릭 기간이 빠지는 효과로 추정)
+  - good-gpa 2,797/5 · deans 2,616/7 · ap-gpa 1,899/**25** · ib 548/**12**(2.19%, 상승) · sap 1,013/34 · pell-lifetime 1,133/20 · 홈 344/1
+  - spring-start 19 노출(5.4위)
+- **Bing 키워드**(1,098개): `gpa` 289(5.2위, 0클릭), `difference between suspension and dismissal` **39(10.0위)** — 2주 전 12 → 급증. `dean's list gpa` 88/2, `double major vs minor pros and cons` 93/0. 신규 의미 있는 쿼리 없음.
+- **GA4(11-17~12-14)**: 활성 514(싱가포르 152 → 실사용자 약 362), **bing 45 → 54로 소폭 반등**, direct 421. 홈 조회 159(이탈 98%, 봇 추정).
+
+## 12-15 세션 작업 (커밋 `e0178f1`, Actions success)
+### 본문 보강: `blog/academic-probation-vs-suspension-vs-dismissal.html` (lastmod 10-22 → 12-15)
+- 근거: Bing `difference between suspension and dismissal` 39회 노출, 10위.
+- 새 섹션 "Suspension vs. dismissal: what actually differs" — 4가지 차이:
+  - 순서: UT Dallas 단계(watch → warning → 정지 1학기 → 정지 1년 → 최종 제적), Dayton(학기 GPA 1.0 미만 1회 = 정지, 2회 = 제적)
+  - 기간: Arkansas 정규 학기 1개, Rice 1학기 / 2학기 이상, Ole Miss 제적 1년, Dayton 다른 학교 학점 또는 1년
+  - 복귀: Arkansas 제적은 위원회 승인
+  - 기록: Ole Miss·UT Dallas 성적표 기재
+- FAQ 1개 추가(총 6), Sources 5개 추가, readmission-petition 링크.
+- **모바일 표 수정**: 원래 2,055px 가로 스크롤 → `table.fit`, padding 0.3rem, 글자 0.72rem로 335px에 맞춤.
+- 제목·설명은 변경 없음(v29 원칙).
+### 신규: `tools/summer-pell-grant-calculator.html` (Tuition & Loans, Pell 클러스터)
+- **입력**: 풀타임 연간 Pell(Scheduled Award, 최대 $7,395), 이전 LEU %, 가을·봄·여름 학점.
+- **계산**: 학기당 지급 = SA × (학점/12, 최대 100%) ÷ 2.
+  - 여름은 ① 100% 잔여분(학점 무관) + ② 추가 50%(여름 6학점 이상일 때만, 연 150% 상한).
+  - 600% LEU 상한 적용.
+- **예시**: 12/12/6 → $1,848.75, 12/12/3 → $0, 9/9/3 → $924.38, 12/12/12 → $3,697.50, 12/6/12 → 잔여 $1,848.75 + YRP $1,848.75.
+- **1차 출처**: FSA Vol.7 Ch.5 2026–27(150%, 학기 공식, 한 지급에 두 몫 혼합 가능, crossover는 학생에게 유리하게 배정). 하프타임 요건은 SJSU·Hostos·CVCC·HCC 학교 규정으로 서술(연방 핸드북 페이지에서는 확인되지 않아 "generally"로 표현). WVU 강도표, GEN-26-01, StudentAid(2027–28 최대액은 2027년 초 발표).
+- **시즌 노림**: 여름 등록이 시작되는 3~5월에 대비해 미리 색인되도록 지금 만듦.
+- FAQ 5.
+- 연결: 헤더(Pell Lifetime 아래), tools 카드, sitemap **127**, llms. Related 1줄 추가(lastmod 미변경): pell-intensity, pell-lifetime, spring-start.
+### 검증
+- 375/1280 넘침 0. 계산 경계값 7종(LEU 상한, 600% 초과 오류 포함) 정상.
+- 감사: 링크·JSON-LD·FAQ·canonical 오류 0.
+
+## ★ 다음 세션이 확인/처리할 것
+1. probation 블로그: `difference between suspension and dismissal` 순위·CTR(기준 39회 10.0위, 페이지 279/2) — 12-29 이후 판단.
+2. Bing 정체(누적 27.9k/298) 관찰. GA bing 54가 1월에 반등하는지.
+3. 홈 `gpa` 289회 0클릭 — 1월에도 지속되면 홈 GPA 위젯 보강 검토(v42-2).
+4. **2027-01-01 자동이체 할인 계산기 만료 점검(다음 세션 직후)**.
+5. 2027–28 Pell 최대액 발표(2027년 초)되면 summer-pell·pell 계산기 최대값 갱신.
+6. 다음 신규 후보: 1월 세금 시즌(기존 1098-T·scholarship-tax 외 롱테일), SAVE → 다른 상환 계획 전환(경쟁 높음, 롱테일 각도만).
+
+## 2주 재작업 보류 현황 (12-15 기준)
+- 12-15 해제: cost-of-attendance-increase-calculator, latin-honors-gpa-calculator
+- 12-22까지: second-bachelors-degree-financial-aid-calculator, fafsa-verification-v1-v4-v5
+- **12-29까지: summer-pell-grant-calculator, academic-probation-vs-suspension-vs-dismissal**
+
+---
+
+## [보존] 이전 문서 v42 본문
 # GPA Vault 인수인계 문서 v42 (2026-12-08 세션 — 주간: 두 번째 학사 지원 계산기 / FAFSA Verification V1·V4·V5)
 
 이전 v41 문서를 대체함. v41 이하 본문은 아래에 그대로 보존. 금지 원칙·연락처·push 절차·보류 규칙은 v34 "먼저 확인할 것" 그대로 유효. 저CTR 대응은 본문 보강만(v29).
