@@ -678,12 +678,15 @@ footer {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     max-width: 100% !important;
-    white-space: nowrap !important;
     border-radius: 8px !important;
   }
+  /* Cells wrap to the screen width (Googlebot smartphone and phones see the whole
+     table); overflow-x above stays only as a fallback for genuinely wide tables. */
   table th, table td {
-    padding: 0.45rem 0.65rem !important;
+    white-space: normal !important;
+    padding: 0.45rem 0.4rem !important;
     font-size: 0.78rem !important;
+    overflow-wrap: break-word;
   }
   /* With table{display:block}, the row group shrinks to its content and leaves an empty
      strip inside the table border. Let a lone tbody fill the width (and still grow past it
@@ -717,4 +720,12 @@ footer {
 
   .tool-page { padding: 2rem 1.25rem 3.5rem !important; }
   .calc-card { padding: 1.25rem !important; }
+}
+
+@media (max-width: 420px) {
+  /* Phones: tighter cells so 4-column comparison tables fit without sideways scrolling. */
+  table th, table td {
+    padding: 0.4rem 0.28rem !important;
+    font-size: 0.74rem !important;
+  }
 }
