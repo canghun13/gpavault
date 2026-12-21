@@ -37,7 +37,7 @@
   - ap-gpa 2,047/**30** · pell-lifetime 1,075/22(2.05%) · sap 1,072/33 · ib 608/13
   - **spring-start 19 → 113 노출**(5.2위, 1클릭 — 1월 시즌 진입)
   - probation 블로그 369/2(6.8위)
-- **Bing 키워드**: `difference between suspension and dismissal` 39 → **63**(10.1위, 12-15 보강 후 1주라 판단은 이름). `difference between dismissal and removal` 17은 고용법 쿼리로 우리 주제가 아님.
+- **Bing 키워드**: `difference between suspension and dismissal` 39 → **63**(10.1위, 12-15 보강 후 1주라 판단은 이르다). `difference between dismissal and removal` 17은 고용법 쿼리로 우리 주제가 아님.
 - **GA4(11-23~12-20)**: 활성 550(싱가포르 183), **bing 54 → 68**(반등), google/organic 세션 1.
 
 ## 12-21 세션 작업 (커밋 `1c6511b`, Actions success)
